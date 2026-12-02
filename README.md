@@ -32,7 +32,7 @@ prompted.
 To test a local checkout without installing it:
 
 ```bash
-claude --plugin-dir .
+claude --plugin-dir ./claude-plugin
 ```
 
 ### Claude.ai and Cowork
@@ -41,7 +41,7 @@ After the plugin is published in Anthropic's directory, add it from
 **Customize > Plugins**. Connect the bundled PubNub connector from the
 plugin's **Connectors** tab and sign in with your PubNub account.
 
-For development testing, create a ZIP of this repository and select
+For development testing, create a ZIP of the `claude-plugin/` folder and select
 **Customize > Plugins > Add > Upload plugin**.
 
 ### Cursor
@@ -169,17 +169,28 @@ message content, metadata, and tool parameters.
 Validate the plugin structure with Claude Code:
 
 ```bash
-claude plugin validate .
+claude plugin validate ./claude-plugin
 ```
 
 Load the working copy in Claude Code:
 
 ```bash
-claude --plugin-dir .
+claude --plugin-dir ./claude-plugin
 ```
 
-The Claude and Cursor manifests share the root `skills/`, `commands/`, assets,
-and `mcp.json` files.
+The Cursor plugin reads the root `skills/`, `commands/`, `rules/`, assets, and
+`mcp.json` files. The Claude plugin lives in `claude-plugin/` because the
+Claude directory accepts only Markdown, JSON, YAML, and image files from the
+submitted folder. That folder holds copies of the root skills, commands,
+LICENSE, MCP configuration, and icon, without skill evals.
+
+After you change any shared file, refresh the copies and commit the result:
+
+```bash
+scripts/sync-claude-plugin.sh
+```
+
+Pull requests fail the `lint` check when `claude-plugin/` is out of date.
 
 ## Resources
 

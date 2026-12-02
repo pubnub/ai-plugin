@@ -43,7 +43,7 @@ jobs:
       - name: List changed Markdown files
         id: changed
         run: |
-          files=$(git diff --name-only --diff-filter=ACMR "${{ github.event.pull_request.base.sha }}" HEAD -- '*.md' '*.mdx')
+          files=$(git diff --name-only --diff-filter=ACMR "${{ github.event.pull_request.base.sha }}" HEAD -- '*.md' '*.mdx' ':!claude-plugin/skills/**' ':!claude-plugin/commands/**')
           if [ -z "$files" ]; then
             echo "any=false" >> "$GITHUB_OUTPUT"
           else
@@ -78,7 +78,7 @@ jobs:
       - name: List changed Markdown files
         id: changed
         run: |
-          files=$(git diff --name-only --diff-filter=ACMR "${{ github.event.pull_request.base.sha }}" HEAD -- '*.md' '*.mdx')
+          files=$(git diff --name-only --diff-filter=ACMR "${{ github.event.pull_request.base.sha }}" HEAD -- '*.md' '*.mdx' ':!claude-plugin/skills/**' ':!claude-plugin/commands/**')
           if [ -z "$files" ]; then
             echo "any=false" >> "$GITHUB_OUTPUT"
           else
@@ -98,6 +98,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  Check_claude_plugin_sync:
+    name: Check_claude_plugin_sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Confirm claude-plugin/ matches the shared root files
+        run: scripts/sync-claude-plugin.sh --check
+
   # Branch protection on master requires a check named lint. The jobs above
   # keep their own names so each failure stays visible; this job is the gate.
   lint:
@@ -106,6 +117,7 @@ jobs:
       - Lint_md_files
       - Run_Vale_on_modified_files
       - Check_external_links
+      - Check_claude_plugin_sync
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -114,7 +126,8 @@ jobs:
           for result in \
             "${{ needs.Lint_md_files.result }}" \
             "${{ needs.Run_Vale_on_modified_files.result }}" \
-            "${{ needs.Check_external_links.result }}"
+            "${{ needs.Check_external_links.result }}" \
+            "${{ needs.Check_claude_plugin_sync.result }}"
           do
             if [ "$result" != "success" ]; then
               echo "A documentation check finished as ${result}."

@@ -8,3 +8,6 @@ globs:
 ignores:
   # Logo and other binary assets are not documentation.
   - "assets/**"
+  # Copies of the root skills and commands, linted at their source.
+  - "claude-plugin/skills/**"
+  - "claude-plugin/commands/**"
