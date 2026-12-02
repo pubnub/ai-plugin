@@ -20,8 +20,8 @@
     "live-events",
     "event-driven-apps"
   ],
-  "icon": "./assets/pubnub-logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "skills": "./skills/",
   "commands": "./commands/",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./.mcp.json"
 }

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "pubnub-realtime-development",
-      "source": "./",
+      "source": "./claude-plugin",
       "description": "Build realtime applications with PubNub skills and MCP tools.",
       "version": "1.0.0",
       "keywords": [
