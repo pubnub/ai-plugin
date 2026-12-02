@@ -24,6 +24,8 @@ exclude = [
   '^https?://([a-z0-9-]+\.)*linkedin\.com',
   '^https?://support\.pubnub\.com',
   '^https?://([a-z0-9-]+\.)*epicgames\.com',
+  # Resets HTTP/2 connections from GitHub-hosted runners. Reachable elsewhere.
+  '^https?://([a-z0-9-]+\.)*cursor\.com',
   # 404 in skills/pubnub-scale/references/scaling-patterns.md. Drop this
   # once the Speed-o-Meter link is replaced.
   '^https://www\.pubnub\.com/developers/speed/?$',
