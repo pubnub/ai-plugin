@@ -88,3 +88,8 @@ MD028: false
 # skills/pubnub-illuminate/references/decisions-4-step-workflow.md has a table
 # row with no trailing pipe. Off until that table is fixed.
 MD055: false
+
+# Newer markdownlint (0.39+) wants spaced table separators (`| --- |`).
+# Skills are synced from pubnub/skills with compact ones (`|---|`), so a
+# reformat here would be overwritten. CI is pinned to an older version.
+MD060: false
