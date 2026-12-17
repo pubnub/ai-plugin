@@ -9,7 +9,7 @@ for AI agents.
 
 | Component | Details |
 | --- | --- |
-| **Hosted MCP server** | 16 tools through the [PubNub MCP server](https://www.pubnub.com/docs/ai-development/mcp-server) for documentation, messaging, presence, history, App Context, Illuminate, Insights, and keyset management |
+| **Hosted MCP server** | The [PubNub MCP server](https://www.pubnub.com/docs/ai-development/mcp-server) for documentation, messaging, presence, history, App Context, Illuminate, Insights, and keyset management |
 | **Skills** | Domain-specific guidance covering PubNub platform features and realtime use cases |
 | **Commands** | Guided workflows for common realtime application types |
 | **Cursor rules** | Cursor-specific guidance for secure, reliable PubNub implementations |

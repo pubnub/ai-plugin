@@ -15,6 +15,6 @@ Then generate:
 - Channel subscription with message listener
 - Publish function with error handling
 - Connection status handler with reconnect logic
-- Environment variable setup for publish/subscribe keys (never hardcoded)
+- `YOUR_PUBLISH_KEY` and `YOUR_SUBSCRIBE_KEY` placeholders for the keys (never real key values)
 
 Use the `get_sdk_documentation` MCP tool for the user's chosen language.
