@@ -10,7 +10,7 @@ for AI agents.
 | Component | Details |
 | --- | --- |
 | **Hosted MCP server** | The [PubNub MCP server](https://www.pubnub.com/docs/ai-development/mcp-server) for documentation, messaging, presence, history, App Context, Illuminate, Insights, and keyset management |
-| **Skills** | Domain-specific guidance covering PubNub platform features and realtime use cases |
+| **Skills** | Domain-specific guidance covering PubNub platform features |
 | **Commands** | Guided workflows for common realtime application types |
 
 ## Install
@@ -40,9 +40,12 @@ Skills teach AI agents how to design and implement PubNub features. The agent
 selects the relevant skill from your request and loads its detailed
 instructions and references only when needed. Skills cover pub/sub, chat,
 presence, security, App Context, scale, reliability, Functions, history,
-Events & Actions, observability, keyset management, Illuminate, and use cases
-such as multiplayer gaming, live auctions, sports updates, stock quotes,
-betting, voting, delivery tracking, and telemedicine.
+Events & Actions, observability, keyset management, and Illuminate.
+
+Use-case skills for multiplayer gaming, live auctions, sports updates, stock
+quotes, betting, voting, delivery tracking, and telemedicine are not part of
+this plugin. They are available in
+[PubNub Skills on GitHub](https://github.com/pubnub/skills).
 
 ## Commands
 
