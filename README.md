@@ -88,6 +88,9 @@ instructions and references only when needed.
 
 ### Vertical and Use-Case Skills
 
+The Cursor plugin includes these skills. The Claude plugin leaves them out to
+stay under the Claude plugin directory's size limit.
+
 | Skill | Use it for |
 | --- | --- |
 | `pubnub-multiplayer-gaming` | Lobbies, matchmaking, game state, and player reconnects |
@@ -182,7 +185,9 @@ The Cursor plugin reads the root `skills/`, `commands/`, `rules/`, assets, and
 `mcp.json` files. The Claude plugin lives in `claude-plugin/` because the
 Claude directory accepts only Markdown, JSON, YAML, and image files from the
 submitted folder. That folder holds copies of the root skills, commands,
-LICENSE, MCP configuration, and icon, without skill evals.
+LICENSE, MCP configuration, and icon, without skill evals. It also leaves out
+the vertical and use-case skills, because the directory limits a plugin to
+500 KiB of text.
 
 After you change any shared file, refresh the copies and commit the result:
 

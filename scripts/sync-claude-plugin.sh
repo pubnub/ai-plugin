@@ -7,6 +7,11 @@
 # root skills/, commands/, LICENSE, mcp.json, and icon. Skill evals and
 # tile.json files are left out because plugins do not use them at runtime.
 #
+# The directory also limits the text in a plugin to 500 KiB unless the
+# organization is Verified. The use-case skills in claude_excluded_skills are
+# left out to stay under that limit. The Cursor plugin still reads them from
+# the root skills/ folder.
+#
 # claude-plugin/.claude-plugin/plugin.json and claude-plugin/README.md are
 # maintained by hand and are not touched by this script.
 #
@@ -19,12 +24,34 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 target="${root}/claude-plugin"
 
+claude_excluded_skills=(
+  pubnub-live-auctions
+  pubnub-live-betting-casino
+  pubnub-live-sport-updates
+  pubnub-live-stock-quote-updates
+  pubnub-live-voting
+  pubnub-multiplayer-gaming
+  pubnub-order-delivery-driver
+  pubnub-telemedicine
+)
+
 sync_into() {
   local dest="$1"
+  local skill
+  local skill_excludes=()
+
+  for skill in "${claude_excluded_skills[@]}"; do
+    skill_excludes+=(--exclude "/${skill}/")
+  done
 
   mkdir -p "${dest}/.claude-plugin"
   rsync -a --delete --exclude 'evals/' --exclude 'tile.json' --exclude '.DS_Store' \
-    "${root}/skills/" "${dest}/skills/"
+    "${skill_excludes[@]}" "${root}/skills/" "${dest}/skills/"
+  # rsync --delete skips excluded paths, so a copy made before a skill was
+  # excluded would stay in place and still pass --check.
+  for skill in "${claude_excluded_skills[@]}"; do
+    rm -rf "${dest}/skills/${skill}"
+  done
   rsync -a --delete --exclude '.DS_Store' \
     "${root}/commands/" "${dest}/commands/"
   cp "${root}/LICENSE" "${dest}/LICENSE"
