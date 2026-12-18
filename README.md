@@ -187,7 +187,9 @@ Claude directory accepts only Markdown, JSON, YAML, and image files from the
 submitted folder. That folder holds copies of the root skills, commands,
 LICENSE, MCP configuration, and icon, without skill evals. It also leaves out
 the vertical and use-case skills, because the directory limits a plugin to
-500 KiB of text.
+500 KiB of text. Sample URLs in the copied skills lose image extensions such
+as `.jpg`, because the directory refuses a new plugin whose text names an
+image file.
 
 After you change any shared file, refresh the copies and commit the result:
 

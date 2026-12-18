@@ -12,6 +12,10 @@
 # left out to stay under that limit. The Cursor plugin still reads them from
 # the root skills/ folder.
 #
+# The directory refuses a new plugin whose text names an image file, because
+# the icon is the only image it accepts. Sample URLs in the copied skills
+# therefore lose their image extension. The root skills/ folder keeps them.
+#
 # claude-plugin/.claude-plugin/plugin.json and claude-plugin/README.md are
 # maintained by hand and are not touched by this script.
 #
@@ -52,6 +56,8 @@ sync_into() {
   for skill in "${claude_excluded_skills[@]}"; do
     rm -rf "${dest}/skills/${skill}"
   done
+  find "${dest}/skills" -type f -name '*.md' -exec \
+    perl -pi -e 's{(https?://[^\s\x27"`<>)]+)\.(?:png|jpe?g|gif|webp|svg)\b}{$1}gi' {} +
   rsync -a --delete --exclude '.DS_Store' \
     "${root}/commands/" "${dest}/commands/"
   cp "${root}/LICENSE" "${dest}/LICENSE"
