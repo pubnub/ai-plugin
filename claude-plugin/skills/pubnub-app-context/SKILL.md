@@ -84,7 +84,7 @@ await pubnub.objects.setUUIDMetadata({
     email: 'alice@example.com',
     custom: {
       role: 'admin',
-      avatar: 'https://cdn.example.com/u/123.jpg',
+      avatar: 'https://cdn.example.com/u/123',
       timezone: 'America/Los_Angeles',
       app_version: '2.1.0'
     }

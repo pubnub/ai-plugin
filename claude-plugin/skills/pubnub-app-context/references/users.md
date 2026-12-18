@@ -30,7 +30,7 @@ await pubnub.objects.setUUIDMetadata({
     name: 'Alice Liddell',
     email: 'alice@example.com',
     externalId: 'crm-987654',
-    profileUrl: 'https://cdn.example.com/avatars/123.jpg',
+    profileUrl: 'https://cdn.example.com/avatars/123',
     custom: {
       role: 'admin',
       timezone: 'America/Los_Angeles',
